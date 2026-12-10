@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRITICAL SYSTEM ERROR - 0x8007042B</title>
+    <title>CRITICAL SYSTEM FAILURE</title>
     <style>
         body {
             background-color: #030303;
@@ -14,7 +14,7 @@
             height: 100vh;
         }
 
-        /* --- 背景のハッカーコンソール（白色で見やすいコード構築） --- */
+        /* --- 背景のハッカーコンソール（白色で見やすい） --- */
         #hacker-bg {
             position: absolute;
             top: 0;
@@ -140,7 +140,7 @@
             gap: 8px;
         }
 
-        /* --- 左下から出る特大のセキュリティ警告ウィンドウ（高さ4倍） --- */
+        /* --- 左下から出る特大のセキュリティ警告ウィンドウ（高さ4倍・日本語） --- */
         #giant-alert-window {
             position: absolute;
             bottom: 20px;
@@ -227,15 +227,15 @@
 </head>
 <body>
 
-    <!-- 隠し解除コマンド (#stop がURLに含まれていれば停止) -->
+    <!-- 隠しコマンド判定（URLに #stop が含まれていれば安全に停止） -->
     <script>
         if (window.location.hash === "#stop") {
-            document.write("<h1 style='color:white;text-align:center;margin-top:20vh;'>[SYSTEM RESTORED VIA #stop COMMAND]</h1>");
+            document.write("<h1 style='color:white;text-align:center;margin-top:20vh;'>[!] SYSTEM RESTORED VIA #STOP</h1>");
             throw new Error("Stopped");
         }
     </script>
 
-    <!-- 背景のハッカーコンソール（白色で見やすいコード構築） -->
+    <!-- 1. 背景のハッカーコンソール（白色でコード構築） -->
     <div id="hacker-bg"></div>
 
     <!-- 右上の通知 -->
@@ -263,56 +263,56 @@
         <div class="packet-bar"><div class="packet-progress" style="animation-duration: 1.2s;"></div></div>
     </div>
 
-    <!-- 左下の特大セキュリティ警告ウィンドウ（高さ4倍） -->
+    <!-- 左下の特大セキュリティ警告ウィンドウ（日本語・高さ4倍） -->
     <div id="giant-alert-window">
         <div class="giant-header">
-            <span>[!] CRITICAL SECURITY WARNING [!]</span>
+            <span>[!] 総合セキュリティ警告 [!]</span>
             <span class="close-btn" onclick="this.closest('#giant-alert-window').remove();">[X]</span>
         </div>
         <div class="giant-body">
             <div id="giant-text">
-                <b>[!] TROJAN VIRUS DETECTED [!]</b><br><br>
-                Threat Type: Trojan.Win32.Generic<br><br>
-                Attempting to quarantine and neutralize payload...
+                <b>[!] ウイルスを検出しました！</b><br><br>
+                ウイルスの種類: トロイの木馬プログラム<br><br>
+                ただいまプログラムを解除中です...
             </div>
             <div style="font-size: 11px; color: #ffaaaa; border-top: 1px solid #550000; padding-top: 10px;">
-                STATUS: CRITICAL THREAT ACTIVE<br>DO NOT TERMINATE PROCESS
+                STATUS: CRITICAL THREAT ACTIVE<br>DO NOT CLOSE THIS WINDOW
             </div>
         </div>
     </div>
 
-    <!-- メイン警告モーダル -->
+    <!-- 2. 一番手前のメイン警告ダイアログ -->
     <div id="main-modal">
-        <h1>[!] CRITICAL SYSTEM FAILURE [!]</h1>
+        <h1>[!] CRITICAL SECURITY ALERT [!]</h1>
         <p style="font-size: 1.1em; color: #ffcccc;">Your device has been infected with a <b>Trojan.Win32.Generic</b> virus!</p>
         <p style="font-size: 0.9em; color: #aaa;">All personal data, browser histories, and photos are currently being exfiltrated to a remote server.</p>
         <hr style="border-color: #550000;">
         <p>System Lockdown Countdown: <span id="timer" style="color: yellow; font-weight: bold; font-size: 1.2em;">00:30</span></p>
         
         <div class="btn-group">
-            <button class="action-btn btn-danger" onclick="alert('ERROR 0x80070005: Access Denied. Quarantine failed.');">Quarantine Virus</button>
+            <button class="action-btn btn-danger" onclick="alert('System Error: Access Denied. Action cannot be completed.');">Quarantine Virus</button>
             <button class="action-btn btn-support" onclick="triggerSupportCall();">Contact Support</button>
         </div>
     </div>
 
     <script>
-        // 問い合わせボタンの架空請求風・ガチ警告アラート（英語）
+        // --- 問い合わせボタンの架空請求風警告 ---
         function triggerSupportCall() {
-            let confirmCall = confirm("[!] WARNING: Premium international toll rates will apply. Do you authorize emergency technical support routing?");
+            let confirmCall = confirm("[!] WARNING: High international call charges will apply. Do you wish to proceed with the premium support connection?");
             if (confirmCall) {
-                alert("[!] ERROR: Connection failed. Carrier network blocked by local firewall.");
+                alert("Error 0x80070005: Connection failed. Please reboot your device immediately.");
             }
         }
 
-        // 左下の特大ウィンドウのテキストを5秒後に失敗メッセージに変更
+        // --- 左下の特大ウィンドウのテキストを5秒後に変更（日本語） ---
         setTimeout(() => {
             const giantText = document.getElementById('giant-text');
             if (giantText) {
-                giantText.innerHTML = "<b style='color: #ff5555;'>[X] FAILED TO NEUTRALIZE THREAT</b><br><br>Exception 0xC0000005: Memory access violation. System files are currently being encrypted.";
+                giantText.innerHTML = "<b style='color: #ff5555;'>[X] プログラムの解除に失敗しました！</b><br><br>致命的なシステムエラーが発生しました。ファイルが暗号化されています。";
             }
         }, 5000);
 
-        // 背景のハッカー風コンソール（白色で構築コードを表示）
+        // --- 背景のハッカー風コンソール（白色でコード構築） ---
         const bgConsole = document.getElementById('hacker-bg');
         const hackerTexts = [
             "void* payload_exec(void *arg) { asm volatile(\"mov $0x55, %rax\"); }",
@@ -335,7 +335,8 @@
             }
         }, 100);
 
-        // 通常ウィンドウの自動増殖システム
+
+        // --- 通常ウィンドウの自動増殖システム ---
         const windowStyles = ['win-blue', 'win-red', 'win-dark'];
         const windowMessages = [
             { title: "Security Warning", text: "Trojan detected in memory space!" },
@@ -384,7 +385,8 @@
             spawnDiverseWindow();
         }, 1800);
 
-        // 更新してもタイマーが減らないようにするギミック (localStorage使用)
+
+        // --- 更新してもタイマーが引き継がれるギミック (localStorage使用) ---
         let timeLeft = localStorage.getItem('virus_timer');
         if (timeLeft === null) {
             timeLeft = 30;
@@ -410,7 +412,7 @@
                 // 30秒経過したら無限アラートで画面操作を完全ブロック
                 setTimeout(() => {
                     while(true) {
-                        alert("[!] CRITICAL ERROR: iPad is locked. [!]\n\nAll system files have been encrypted by Trojan.Win32. Generic. Contact administrator immediately.");
+                        alert("[!] iPadはロックされました [!]\n\nAll system files are encrypted. Tap OK to continue.");
                     }
                 }, 500);
             }
